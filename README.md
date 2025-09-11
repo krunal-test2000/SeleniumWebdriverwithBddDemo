@@ -44,50 +44,55 @@ It includes **real-world eCommerce test flows** like user login, product search,
   
 📂 Project Structure
 ```
-MagentoSeleniumBDDProject/
-│── pom.xml                     # Maven dependencies & plugins
-│── README.md                   # Project documentation
-│
-├── src
-│   ├── main
-│   │   └── java
-│   │        └── com.magento2.core      # Core classes (BaseTest, DriverFactory, ConfigReader, Utils)
-│   │
-│   └── test
-│       ├── java
-│       │    └── com.magento2
-│       │         ├── hooks             # Hooks (Before/After, Screenshot capture)
-│       │         ├── pages             # Page Objects (LoginPage, HomePage, CartPage, etc.)
-│       │         ├── runners           # TestRunners (Cucumber test runner classes)
-│       │         └── stepdefinitions   # Step Definitions for Cucumber
-│       │
-│       └── resources
-│            ├── features               # Cucumber Feature files (.feature)
-│            │    ├── Registration.feature
-│            │    ├── Login.feature
-│            │    ├── ProductSearch.feature
-│            │    ├── GuestCheckout.feature
-│            │    └── InvalidLogin.feature
-│            │
-│            ├── config                 # Config files (config.properties, log4j2.xml, etc.)
-│            └── allure-results         # Stores raw Allure result files
-│
-├── drivers                           # (Optional) If WebDriverManager is not used
-│    ├── chromedriver.exe
-│    └── geckodriver.exe
-│
-├── target                            # Auto-generated after build
-│    ├── allure-results               # Raw results for Allure
-│    ├── allure-report                # HTML report after `mvn allure:report`
-│    └── test-classes
-│
-├── reports                           # Store custom reports (Extent, HTML, logs)
-     └── screenshots                  # Screenshots for failed test cases
+SeleniumWebdriverM2/
+├─ .idea/                               # IntelliJ project files
+├─ allure-results/                      # Allure report raw data
+├─ src/
+│  ├─ main/
+│  │  └─ java/
+│  │     └─ com.magento2/
+│  │        ├─ core/                    # Core utilities & base classes
+│  │        │  ├─ BaseTest.java
+│  │        │  ├─ CommonFunctions.java
+│  │        │  ├─ ConfigReader.java
+│  │        │  ├─ DriverManager.java
+│  │        │  └─ ExtentReportManager.java
+│  │        └─ pages/                   # Page Object Model classes
+│  │           ├─ CartPage.java
+│  │           ├─ CheckoutPage.java
+│  │           ├─ HomePage.java
+│  │           ├─ LoginPage.java
+│  │           ├─ ProductPage.java
+│  │           └─ SearchResultsPage.java
+│  └─ test/
+│     ├─ java/
+│     │  └─ com.magento2/
+│     │     ├─ hooks/
+│     │     │  └─ ReportHooks.java
+│     │     ├─ runner/
+│     │     │  └─ TestRunner.java
+│     │     └─ steps/
+│     │        ├─ ApiSteps.java
+│     │        └─ OrderPlacingSteps.java
+│     └─ resources/
+│        ├─ config.properties           # Project configuration file
+│        ├─ featureFiles/               # Cucumber feature files
+│        │  └─ APIAutomation/
+│        └─ FailedTCScreenshots/       # Failed test case screenshots
+├─ Reports/
+│  └─ ExtentReport.html                 # Extent report HTML
+└─ pom.xml                               # Maven project file
+
+
 ```
 
 📝 Notes
 
-✅ Tests run on Chrome by default via WebDriverManager
+config.properties is placed under src/test/resources/ for test configurations.
+
+Feature files are under src/test/resources/featureFiles/.
+
+Screenshot and report folders are outside java/ for better separation.
 
 ⚙️ You can manage the browser type in config.properties file:
 
