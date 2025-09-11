@@ -43,7 +43,7 @@ It includes **real-world eCommerce test flows** like user login, product search,
    mvn allure:serve
   
 📂 Project Structure
-
+```
 MagentoSeleniumBDDProject/
 │── pom.xml                     # Maven dependencies & plugins
 │── README.md                   # Project documentation
@@ -83,7 +83,7 @@ MagentoSeleniumBDDProject/
 │
 ├── reports                           # Store custom reports (Extent, HTML, logs)
      └── screenshots                  # Screenshots for failed test cases
-
+```
 
 📝 Notes
 
