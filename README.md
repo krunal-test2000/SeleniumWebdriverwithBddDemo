@@ -6,7 +6,7 @@ This project demonstrates **automation testing** of a Magento application using:
 - **Allure/extends Reports**  
 - **Selenium WebDriver with WebDriverManager**  
 
-It includes **real-world eCommerce test flows** like user registration, login, product search, and checkout. 🚀  
+It includes **real-world eCommerce test flows** like user login, product search, full order placing, checkout flow and dummyy GET / POST API flows . 🚀  
 
 ---
 
@@ -39,10 +39,11 @@ It includes **real-world eCommerce test flows** like user registration, login, p
    git clone https://github.com/krunal-test2000/SeleniumWebdriverwithBddDemo.git
    cd SeleniumWebdriverwithBddDemo
    mvn clean test
-  mvn allure:report
-  mvn allure:serve
+   mvn allure:report
+   mvn allure:serve
   
 📂 Project Structure
+
 MagentoSeleniumBDDProject/
 │── pom.xml                     # Maven dependencies & plugins
 │── README.md                   # Project documentation
